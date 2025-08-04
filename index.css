@@ -1,0 +1,395 @@
+/* Reset & Base */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  transition: all 0.3s ease;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background: #222222;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+#vanta-bg {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: -1;
+}
+
+/* Wrapper */
+.wrapper {
+  width: 100%;
+  max-width: 600px;
+  padding: 15px;
+}
+
+/* Container */
+.container {
+  width: 100%;
+  background: rgba(0, 0, 0, 0.6);
+  border-radius: 30px;
+  padding: 30px 20px;
+  margin: auto;
+  box-shadow: 0 0 25px #FF7D00, 0 0 60px rgba(255, 125, 0, 0.4);
+  position: relative;
+  text-align: center;
+  z-index: 1;
+}
+
+/* Heading */
+.todo-heading {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 28px;
+  color: #FF7D00;
+  padding: 12px 25px;
+  border: 2px solid #FF7D00;
+  border-radius: 10px;
+  display: inline-block;
+  position: relative;
+  background: transparent;
+  margin-bottom: 30px;
+}
+
+.todo-heading::before,
+.todo-heading::after {
+  content: "";
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  background: #FF7D00;
+}
+
+.todo-heading::before {
+  top: -5px;
+  left: -5px;
+  border-radius: 0 100% 0 0;
+}
+
+.todo-heading::after {
+  bottom: -5px;
+  right: -5px;
+  border-radius: 0 0 100% 0;
+}
+
+/* Input Group */
+.input-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+/* Inputs, Select, Textarea */
+input, select, textarea {
+  width: 100%;
+  background: #fff;
+  border: none;
+  padding: 12px 15px;
+  border-radius: 18px;
+  margin: 4px 0;
+  font-size: 2.8vh;
+  box-shadow: 0 8px 12px -4px #FF7D00;
+  color: #333;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+textarea {
+  resize: vertical;
+  min-height: 40px;
+  max-height: 150px;
+  line-height: 1.5;
+  overflow-y: auto;
+  box-sizing: border-box;
+}
+
+#priority, #dueDateTime {
+  width: calc(100% - 3px);
+}
+
+#priority {
+  margin-right: 6px;
+}
+
+input:focus, select:focus, textarea:focus {
+  outline: none;
+  border: 2px solid #FF7D00;
+}
+
+/* Button */
+#mainBtn {
+  width: 100%;
+  font-weight: bold;
+  font-size: 2.8vh;
+  background: linear-gradient(45deg, #FF7D00, #ffaa00);
+  color: white;
+  padding: 12px;
+  margin: 20px 0;
+  border-radius: 18px;
+  border: none;
+  box-shadow: 0px 15px 25px -12px rgba(255, 125, 0, 0.8);
+  cursor: pointer;
+}
+
+#mainBtn:hover {
+  transform: scale(1.03);
+  box-shadow: 0px 20px 30px -12px rgba(255, 125, 0, 0.9);
+}
+
+#mainBtn:active {
+  transform: scale(0.96);
+  box-shadow: 0px 12px 18px -8px rgba(255, 125, 0, 0.7);
+}
+
+/* Search */
+#searchInput {
+  margin-top: 8px;
+  background: white;
+  border-radius: 18px;
+  padding: 10px;
+  width: 100%;
+  box-shadow: 0px 6px 6px -4px #FF7D00;
+  border: none;
+}
+
+/* Options Row */
+.sort-options {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 12px;
+  flex-wrap: wrap;
+}
+
+.sort-options button {
+  flex: 1;
+  background: #FF7D00;
+  color: white;
+  border: none;
+  padding: 8px 12px;
+  border-radius: 14px;
+  cursor: pointer;
+  font-weight: bold;
+  box-shadow: 0 5px 8px -3px rgba(255, 125, 0, 0.6);
+}
+
+.sort-options button:hover {
+  background: #ffaa00;
+  box-shadow: 0 6px 12px -5px rgba(255, 125, 0, 0.8);
+}
+
+/* Task List */
+ul {
+  list-style: none;
+  padding: 0;
+  margin: 15px 0 0;
+}
+
+li {
+  background: #fff;
+  border-radius: 18px;
+  margin-bottom: 10px;
+  padding: 14px;
+  box-shadow: 0px 10px 8px -6px rgba(255, 125, 0, 0.3);
+  cursor: grab;
+  position: relative;
+}
+
+li.drag-over {
+  border: 2px dashed #FF7D00;
+}
+
+li:hover {
+  transform: translateY(-2px);
+  box-shadow: 0px 14px 12px -8px rgba(255, 125, 0, 0.4);
+}
+
+li:active {
+  transform: scale(0.97);
+  cursor: grabbing;
+}
+
+/* Priority */
+li.high { border-left: 5px solid #dc3545; }
+li.medium { border-left: 5px solid #ffc107; }
+li.low { border-left: 5px solid #28a745; }
+
+/* Row inside task */
+li .top-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+li .task-title {
+  font-weight: bold;
+  font-size: 16px;
+  margin-bottom: 6px;
+}
+
+li .task-text {
+  font-size: 14px;
+  color: #333;
+  white-space: pre-wrap;
+}
+
+/* Tags */
+.priority-tag {
+  font-size: 11px;
+  background: #fff6e0;
+  padding: 3px 7px;
+  border-radius: 8px;
+  color: #FF7D00;
+}
+
+.due-date {
+  font-size: 11px;
+  color: #777;
+}
+
+/* Base Button Styles: Transparent, No Borders */
+.edit-btn,
+.delete-btn {
+  background: none;
+  border: none;
+  padding: 4px;
+  margin-left: 6px;
+  cursor: pointer;
+  outline: none;
+}
+
+/* Icon styles */
+.edit-btn i,
+.delete-btn i {
+  font-size: 16px;
+  color: #FF7D00;
+  transition: transform 0.3s ease, color 0.3s ease, text-shadow 0.3s ease;
+}
+
+/* Hover effects */
+.edit-btn:hover i {
+  color: #ffd700;
+  transform: scale(1.2);
+  text-shadow: 0 0 8px rgba(255, 215, 0, 0.8);
+}
+
+.delete-btn:hover i {
+  color: #ff3c00;
+  transform: scale(1.2);
+  text-shadow: 0 0 8px rgba(255, 60, 0, 0.8);
+}
+
+.completed {
+  text-decoration: line-through;
+  color: #aaa;
+  opacity: 0.6;
+}
+
+/* Responsive Styles */
+@media (max-width: 768px) {
+  .container {
+    padding: 25px 15px;
+    border-radius: 25px;
+  }
+
+  .todo-heading {
+    font-size: 22px;
+    padding: 8px 18px;
+  }
+
+  input, select, textarea, #mainBtn, #searchInput {
+    font-size: 13px;
+    padding: 10px 12px;
+    border-radius: 14px;
+    margin: 3px 0;
+  }
+
+  textarea {
+    min-height: 35px;
+    max-height: 120px;
+  }
+
+  #priority, #dueDateTime {
+    width: 100%;
+  }
+
+  .edit-btn i,
+  .delete-btn i {
+    font-size: 14px;
+  }
+
+  li {
+    padding: 12px;
+  }
+
+  li .task-title {
+    font-size: 14px;
+  }
+
+  li .task-text {
+    font-size: 13px;
+  }
+}
+
+@media (max-width: 480px) {
+  .container {
+    padding: 15px 10px;
+    border-radius: 20px;
+  }
+
+  .wrapper {
+    padding: 10px;
+  }
+
+  .todo-heading {
+    font-size: 18px;
+    padding: 6px 14px;
+    margin-bottom: 15px;
+  }
+
+  input, select, textarea, #mainBtn, #searchInput {
+    font-size: 12px;
+    padding: 8px 10px;
+    border-radius: 12px;
+    margin: 2px 0;
+  }
+
+  textarea {
+    min-height: 30px;
+    max-height: 100px;
+  }
+
+  #priority, #dueDateTime {
+    width: 100%;
+  }
+
+  li {
+    padding: 10px;
+    font-size: 12px;
+  }
+
+  li .task-title {
+    font-size: 13px;
+  }
+
+  li .task-text {
+    font-size: 12px;
+  }
+
+  .edit-btn i,
+  .delete-btn i {
+    font-size: 13px;
+  }
+
+  .priority-tag, .due-date {
+    font-size: 10px;
+  }
+}
